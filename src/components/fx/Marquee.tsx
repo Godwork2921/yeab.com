@@ -11,11 +11,13 @@ export function Marquee({
   speed = 38,
   className,
   fade = true,
+  reverse = false,
 }: {
   children: ReactNode
   speed?: number
   className?: string
   fade?: boolean
+  reverse?: boolean
 }) {
   const reduce = useReducedMotion()
 
@@ -31,7 +33,13 @@ export function Marquee({
       {/* Two structurally identical halves, so the -50% loop has no seam. */}
       <div
         className="flex w-max shrink-0"
-        style={reduce ? undefined : { animation: `marquee-x ${speed}s linear infinite` }}
+        style={
+          reduce
+            ? undefined
+            : {
+                animation: `${reverse ? 'marquee-x-reverse' : 'marquee-x'} ${speed}s linear infinite`,
+              }
+        }
       >
         <span className="flex shrink-0 items-center gap-10 pr-10">{children}</span>
         <span aria-hidden className="flex shrink-0 items-center gap-10 pr-10">

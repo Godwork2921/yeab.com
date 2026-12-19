@@ -118,9 +118,20 @@ export function Experience() {
                   <p className="label-mono mt-1.5 text-faint">Expected</p>
                 </div>
                 <div className="md:col-span-9 md:pl-8">
-                  <h3 className="text-[clamp(1.5rem,3vw,2.125rem)] font-semibold text-ink">
-                    {education.institution}
-                  </h3>
+                  <div className="flex flex-wrap items-center gap-x-4 gap-y-3">
+                    {education.logo && (
+                      <SmartImage
+                        src={education.logo}
+                        alt={`${education.institution} logo`}
+                        fill={false}
+                        opacity={1}
+                        className="relative size-12 shrink-0 rounded-xl border border-bg-line bg-bg-raise/70 object-contain p-1.5 backdrop-blur-xl md:size-14"
+                      />
+                    )}
+                    <h3 className="text-[clamp(1.5rem,3vw,2.125rem)] font-semibold text-ink">
+                      {education.institution}
+                    </h3>
+                  </div>
                   <p className="mt-1.5 font-display text-[1.0625rem] text-ink-dim">
                     {education.degree}
                   </p>

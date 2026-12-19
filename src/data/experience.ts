@@ -50,4 +50,5 @@ export const education = {
   institution: 'University of Gondar',
   degree: 'Computer Science',
   expected: '2027',
+  logo: '/assets/images/profile/university-of-gondar.png',
 }
